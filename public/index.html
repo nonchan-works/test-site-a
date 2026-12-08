@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>エディーズ｜岐阜・関市 R50 で歌う熟年3人組バンド</title>
+  <meta name="description" content="エディー倉持（Vocal & Guitar）、Natsu（Vocal & Keyboard）、有賀太陽（Guitar）の3人組バンド「エディーズ」の公式サイト。オリジナル曲を中心に、岐阜県関市の Live & Mini Cafe R50 で不定期にライブを開いています。">
+  <meta name="keywords" content="エディーズ,エディー倉持,Natsu,有賀太陽,R50,Live & Mini Cafe R50,関市,武芸川,ライブ,バンド">
+  <meta property="og:title" content="エディーズ｜熟年3人組バンド公式サイト">
+  <meta property="og:description" content="心の奥にそっと灯るハーモニー。オリジナル曲と、ときどきカバー。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎸%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-night: #0a0f2c;
+      --color-deep: #121a45;
+      --color-amber: #ffb703;
+      --color-coral: #ff5a5f;
+      --color-sky: #29a8f0;
+      --color-ink: #eef2ff;
+      --font-sans: 'Noto Sans JP', sans-serif;
+      --font-display: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
+    }
+  </style>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body { background: #0a0f2c; color: #eef2ff; }
+    main { overflow-x: clip; }
+    .site-nav { transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
+    .site-nav.is-scrolled { background-color: rgba(10, 15, 44, .85); backdrop-filter: blur(12px); box-shadow: 0 4px 24px rgba(0,0,0,.35); }
+    .stage-glow { background: radial-gradient(60% 60% at 50% 0%, rgba(255,183,3,.18), transparent 70%); }
+    .sky-bg { background: linear-gradient(180deg, #29a8f0 0%, #7dd3fc 55%, #bae6fd 100%); }
+    /* ボタン共通：YouTube 系は赤→黄、その他は水色→淡い水色。どちらも浮き上がる */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .375rem; font-weight: 700; transition: transform .2s ease-out, background-color .2s, color .2s, box-shadow .2s; }
+    .btn:hover, .btn:focus-visible, .btn:active { transform: translateY(-.35rem) scale(1.05); }
+    .btn-yt { background: #ff5a5f; color: #fff; box-shadow: 0 6px 16px rgba(255,90,95,.35); }
+    .btn-yt:hover, .btn-yt:focus-visible, .btn-yt:active { background: #ffb703; color: #0a0f2c; box-shadow: 0 14px 30px rgba(255,183,3,.5); }
+    .btn-sub { background: #29a8f0; color: #0a0f2c; box-shadow: 0 6px 16px rgba(41,168,240,.35); }
+    .btn-sub:hover, .btn-sub:focus-visible, .btn-sub:active { background: #e0f2fe; color: #0a0f2c; box-shadow: 0 14px 30px rgba(41,168,240,.55); }
+    .poster-btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #ffb703; outline-offset: 3px; }
+    dialog::backdrop { background: rgba(5, 8, 25, .88); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- YouTube アイコン（Simple Icons / 商標は YouTube に帰属。改変なし） -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+  </svg>
+
+  <!-- ナビゲーション -->
+  <header>
+    <nav id="siteNav" class="site-nav fixed inset-x-0 top-0 z-50" aria-label="メインメニュー">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#top" class="font-display text-xl tracking-wide text-white">エディーズ</a>
+
+        <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <li><a class="hover:text-amber transition-colors" href="#about">エディーズとは</a></li>
+          <li><a class="hover:text-amber transition-colors" href="#members">メンバー</a></li>
+          <li><a class="hover:text-amber transition-colors" href="#live">ライブ</a></li>
+          <li><a class="hover:text-amber transition-colors" href="#archive">過去のライブ</a></li>
+          <li><a class="hover:text-amber transition-colors" href="#venue">活動拠点</a></li>
+          <li>
+            <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt px-4 py-2">
+              <svg class="h-5 w-5" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>YouTube
+            </a>
+          </li>
+        </ul>
+
+        <button id="menuBtn" type="button" class="rounded-md p-2 text-white lg:hidden" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="hidden border-t border-white/10 bg-night/95 backdrop-blur lg:hidden">
+        <ul class="mx-auto max-w-6xl space-y-1 px-4 py-4 text-base font-medium sm:px-6">
+          <li><a class="block rounded-md px-3 py-3 hover:bg-white/10" href="#about">エディーズとは</a></li>
+          <li><a class="block rounded-md px-3 py-3 hover:bg-white/10" href="#members">メンバー</a></li>
+          <li><a class="block rounded-md px-3 py-3 hover:bg-white/10" href="#live">ライブ</a></li>
+          <li><a class="block rounded-md px-3 py-3 hover:bg-white/10" href="#archive">過去のライブ</a></li>
+          <li><a class="block rounded-md px-3 py-3 hover:bg-white/10" href="#venue">活動拠点</a></li>
+          <li>
+            <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt mt-2 w-full px-4 py-3">
+              <svg class="h-5 w-5" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>YouTube で聴く
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ヒーロー -->
+    <section class="relative flex min-h-[100svh] items-end overflow-hidden" aria-labelledby="heroTitle">
+      <img src="assets/images/hero-group.webp" alt="R50 のステージで演奏するエディーズの3人" width="1280" height="720" class="absolute inset-0 h-full w-full object-cover object-center" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-night/70 via-transparent to-transparent"></div>
+
+      <div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pb-24">
+        <p class="mb-3 text-sm font-bold tracking-[.25em] text-amber sm:text-base">ORIGINAL AND COVER SONGS</p>
+        <h1 id="heroTitle" class="font-display text-6xl leading-none text-white drop-shadow-[0_4px_24px_rgba(0,0,0,.6)] sm:text-8xl lg:text-9xl">エディーズ</h1>
+        <p class="mt-6 max-w-xl text-lg font-medium leading-relaxed text-white sm:text-2xl">心の奥に、そっと灯るハーモニー。<br>楽しく、やさしく、ちょっと切なく。</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt px-6 py-4">
+            <svg class="h-6 w-6" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>YouTube で演奏を聴く
+          </a>
+          <a href="#live" class="btn btn-sub px-6 py-4">
+            <i data-lucide="calendar-days" class="h-5 w-5"></i>ライブ情報を見る
+          </a>
+        </div>
+      </div>
+      <a href="#about" class="absolute bottom-4 left-1/2 hidden -translate-x-1/2 text-white/70 hover:text-white sm:block" aria-label="下へスクロール"><i data-lucide="chevron-down" class="h-8 w-8 animate-bounce"></i></a>
+    </section>
+
+    <!-- エディーズとは -->
+    <section id="about" class="stage-glow relative py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <h2 class="font-display text-3xl text-amber sm:text-5xl" data-aos="fade-up">音楽を感じる旅へ</h2>
+        <p class="mt-8 text-lg leading-loose text-ink/90 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+          リーダー「エディー倉持」が青春時代から書き溜めてきた、数百曲のオリジナル。<br class="hidden sm:inline">
+          その中から数曲を選んで、岐阜県関市の <strong class="text-white">Live &amp; Mini Cafe R50</strong> で不定期にライブを開いている、結成5年目の3人組です。
+        </p>
+        <p class="mt-6 text-lg leading-loose text-ink/90 sm:text-xl" data-aos="fade-up" data-aos-delay="150">
+          エディーのメロディーとギター、Natsu のキーボードとコーラス、そして太陽のギター。<br class="hidden sm:inline">
+          3人＋αが織り成す、絶妙なハーモニーをお楽しみください。
+        </p>
+
+        <dl class="mt-14 grid gap-4 sm:grid-cols-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="rounded-lg border border-white/10 bg-deep p-6">
+            <dt class="text-sm font-bold tracking-widest text-amber">結成</dt>
+            <dd class="mt-2 font-display text-2xl">5年目</dd>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-deep p-6">
+            <dt class="text-sm font-bold tracking-widest text-amber">メンバー</dt>
+            <dd class="mt-2 font-display text-2xl">3人＋α</dd>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-deep p-6">
+            <dt class="text-sm font-bold tracking-widest text-amber">観覧</dt>
+            <dd class="mt-2 font-display text-2xl">いつも無料</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- メンバー -->
+    <section id="members" class="sky-bg py-20 text-slate-900 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-3xl text-white drop-shadow-[0_2px_8px_rgba(10,15,44,.35)] sm:text-5xl" data-aos="fade-up">メンバー紹介</h2>
+
+        <ul class="mt-14 grid gap-10 md:grid-cols-3">
+          <li class="overflow-hidden rounded-xl bg-white shadow-xl shadow-sky-900/20" data-aos="fade-up">
+            <img src="assets/images/edy-art.webp" alt="歌いながらギターを弾くエディー倉持のイラスト" width="1448" height="1086" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+            <div class="relative p-6 pt-10">
+              <img src="assets/images/edy-photo.jpg" alt="エディー倉持の写真" width="367" height="461" loading="lazy" decoding="async" class="absolute -top-10 right-5 h-20 w-20 rounded-full border-4 border-white object-cover object-top shadow-md">
+              <p class="text-sm font-bold text-coral">リーダー ／ Vocal &amp; Guitar</p>
+              <h3 class="mt-1 font-display text-2xl">エディー倉持</h3>
+              <p class="mt-4 leading-relaxed text-slate-700">中学時代にギターを始め、高校からバンド活動をしながらオリジナル曲づくりに励む。その数は数百曲。音楽にまつわる「雑ネタ」を語り出したら止まらない。</p>
+            </div>
+          </li>
+
+          <li class="overflow-hidden rounded-xl bg-white shadow-xl shadow-sky-900/20" data-aos="fade-up" data-aos-delay="100">
+            <img src="assets/images/natsu-art.webp" alt="笑顔でキーボードを弾くNatsuのイラスト" width="1448" height="1086" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+            <div class="relative p-6 pt-10">
+              <img src="assets/images/natsu-photo.jpg" alt="Natsuの写真" width="2000" height="1500" loading="lazy" decoding="async" class="absolute -top-10 right-5 h-20 w-20 rounded-full border-4 border-white object-cover object-[25%_30%] shadow-md">
+              <p class="text-sm font-bold text-coral">Vocal &amp; Chorus &amp; Keyboard</p>
+              <h3 class="mt-1 font-display text-2xl">Natsu</h3>
+              <p class="mt-4 leading-relaxed text-slate-700">他のバンド活動を続けながら、新たな「修行の場」を求めて、自ら志願してエディーズに加入。キーボードとコーラスで、バンドのハーモニーを支える。</p>
+            </div>
+          </li>
+
+          <li class="overflow-hidden rounded-xl bg-white shadow-xl shadow-sky-900/20" data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/images/taiyo-art.webp" alt="目を閉じてギターを弾く有賀太陽のイラスト" width="1448" height="1086" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+            <div class="relative p-6 pt-10">
+              <img src="assets/images/taiyo-photo.png" alt="有賀太陽の写真" width="431" height="523" loading="lazy" decoding="async" class="absolute -top-10 right-5 h-20 w-20 rounded-full border-4 border-white object-cover object-top shadow-md">
+              <p class="text-sm font-bold text-coral">Guitar</p>
+              <h3 class="mt-1 font-display text-2xl">有賀太陽</h3>
+              <p class="mt-4 leading-relaxed text-slate-700">スキー講師であり、放浪家。「エディーギター教室」の研修生として腕を磨く。課題は「演奏を止めない」「ミスらない」「リズムキープ」。</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="mx-auto mt-12 max-w-3xl rounded-xl bg-white/90 p-6 shadow-xl shadow-sky-900/20 sm:p-8" data-aos="fade-up">
+          <p class="text-sm font-bold text-coral">サポート ／ 友情出演</p>
+          <h3 class="mt-1 font-display text-2xl">シゲゾー</h3>
+          <p class="mt-4 leading-relaxed text-slate-700">さすらいのシンガーソング詩人。3人組バンド『じゃらん』のリーダーで、単独ライブでも活動しています。エディーズのライブにも、友情出演・サポートで心強く参加してくれます。</p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a href="https://jyaranitasan26809.blogspot.com/" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="book-open" class="h-5 w-5"></i>ブログを見る</a>
+            <a href="https://www.facebook.com/jyaranizm/" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="external-link" class="h-5 w-5"></i>Facebook を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ライブ -->
+    <section id="live" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-3xl text-amber sm:text-5xl" data-aos="fade-up">ライブ情報</h2>
+
+        <div class="mt-14 grid gap-10 lg:grid-cols-2 lg:items-start">
+          <!-- 次回 -->
+          <div class="rounded-xl border-2 border-dashed border-amber/60 bg-deep p-8 sm:p-10" data-aos="fade-right">
+            <p class="text-sm font-bold tracking-widest text-amber">NEXT LIVE</p>
+            <h3 class="mt-3 font-display text-3xl">次回のライブは<br>未定です</h3>
+            <p class="mt-4 text-xl font-bold text-white">2月？ 3月？ 4月？ を予定</p>
+            <p class="mt-4 leading-relaxed text-ink/85">例年、冬のあいだは、太陽がスキー学校のインストラクターとして「山籠もり」。その間は『EDY ＆ NATSU』の2人だけで活動しています。日程が決まったら、このページと YouTube でお知らせします。</p>
+            <ul class="mt-6 space-y-3 text-ink/90">
+              <li class="flex items-start gap-3"><i data-lucide="ticket" class="mt-0.5 h-5 w-5 shrink-0 text-amber"></i>観覧無料（ドリンク・ケーキ代は別）</li>
+              <li class="flex items-start gap-3"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-amber"></i>これまでは日曜 15:00 スタートが中心</li>
+              <li class="flex items-start gap-3"><i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-amber"></i>会場は Live &amp; Mini Cafe R50（関市武芸川町）</li>
+            </ul>
+            <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt mt-8 px-5 py-3">
+              <svg class="h-5 w-5" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>ライブ・MV 動画を見る
+            </a>
+          </div>
+
+          <!-- 直近 -->
+          <div data-aos="fade-left">
+            <p class="text-sm font-bold tracking-widest text-sky">LATEST LIVE ／ 2026年11月29日（日）</p>
+            <h3 class="mt-2 font-display text-2xl sm:text-3xl">エディーズ Autumn LIVE</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2">
+              <button type="button" class="poster-btn group overflow-hidden rounded-lg" data-poster="assets/images/poster-2026-11.webp" data-caption="2026.11.29 エディーズ Autumn LIVE" aria-label="Autumn LIVE のチラシを大きく見る">
+                <img src="assets/images/poster-2026-11.webp" alt="エディーズ Autumn LIVE のチラシ" width="1088" height="1456" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105">
+              </button>
+              <div>
+                <p class="font-bold text-white">演奏曲</p>
+                <ol class="mt-3 list-decimal space-y-2 pl-5 text-ink/90 marker:text-amber">
+                  <li>時は無情に</li>
+                  <li>夢なら覚めないで</li>
+                  <li>青い瞳のステラ（cover）</li>
+                  <li>迷い道（cover）</li>
+                  <li>蜃気楼はかない夢</li>
+                  <li>想い出のラブソング</li>
+                </ol>
+                <p class="mt-3 text-sm text-ink/70">※ 1・2・5・6 はエディー倉持のオリジナル曲</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 過去のライブ -->
+    <section id="archive" class="bg-deep py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-3xl text-amber sm:text-5xl" data-aos="fade-up">これまでのライブ</h2>
+        <p class="mt-4 text-center text-ink/80" data-aos="fade-up">チラシをタップすると大きく見られます。</p>
+
+        <ul id="posterGrid" class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+          <li data-aos="fade-up"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2026-07.webp" data-caption="2026.7.5 エディーズ Summer LIVE"><img src="assets/images/poster-2026-07.webp" alt="エディーズ Summer LIVE（2026年7月5日）のチラシ" width="1054" height="1492" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2026.7.5 Summer LIVE</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="50"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2026-04.webp" data-caption="2026.4.19 EDY &amp; NATSU SPRING LIVE"><img src="assets/images/poster-2026-04.webp" alt="EDY & NATSU SPRING LIVE（2026年4月19日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2026.4.19 Edy &amp; Natsu Spring LIVE</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="100"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2025-11.webp" data-caption="2025.11.24 Live Cafe R50 エディーズ LIVE"><img src="assets/images/poster-2025-11.webp" alt="エディーズ LIVE（2025年11月24日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2025.11.24 エディーズ LIVE</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="150"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2025-06.webp" data-caption="2025.6.22 エディーズ LIVE"><img src="assets/images/poster-2025-06.webp" alt="エディーズ LIVE（2025年6月22日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2025.6.22 エディーズ LIVE</span></button></li>
+          <li data-aos="fade-up"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2025-03.webp" data-caption="2025.3.2 エディーズ SPRING LIVE"><img src="assets/images/poster-2025-03.webp" alt="エディーズ SPRING LIVE（2025年3月2日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2025.3.2 Spring LIVE</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="50"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2024-07.webp" data-caption="2024.7.28 エディーズ Original and cover songs"><img src="assets/images/poster-2024-07.webp" alt="エディーズ（2024年7月28日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2024.7.28 エディーズ</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="100"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2024-03.jpg" data-caption="2024.3.31 エディーズ SPRING LIVE"><img src="assets/images/poster-2024-03.jpg" alt="エディーズ SPRING LIVE（2024年3月31日）のチラシ" width="1414" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2024.3.31 Spring LIVE</span></button></li>
+          <li data-aos="fade-up" data-aos-delay="150"><button type="button" class="poster-btn group block w-full overflow-hidden rounded-lg bg-night text-left" data-poster="assets/images/poster-2023-10.webp" data-caption="2023.10 エディーズ LIVE in R50 VOL.4"><img src="assets/images/poster-2023-10.webp" alt="エディーズ LIVE in R50 VOL.4（2023年10月）のチラシ" width="1428" height="2000" loading="lazy" decoding="async" class="w-full transition duration-300 group-hover:scale-105"><span class="block px-3 py-2 text-sm font-medium">2023.10 LIVE in R50 VOL.4</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- YouTube -->
+    <section id="youtube" class="relative overflow-hidden py-20 sm:py-28">
+      <img src="assets/images/edy-art.webp" alt="" aria-hidden="true" width="1448" height="1086" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-b from-night via-night/60 to-night"></div>
+      <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <h2 class="font-display text-3xl text-white sm:text-5xl" data-aos="fade-up">演奏は YouTube で</h2>
+        <p class="mt-6 text-lg leading-loose text-ink/90" data-aos="fade-up">ライブ映像やミュージックビデオ（MV）を、<br class="sm:hidden">「エディ倉持の音楽チャンネル」で配信しています。<br>会場に来られない方も、ぜひご覧ください。</p>
+        <div class="mt-10" data-aos="zoom-in">
+          <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt px-8 py-5 text-lg">
+            <svg class="h-7 w-7" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>エディ倉持の音楽チャンネルへ
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 会場 -->
+    <section id="venue" class="bg-deep py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center" data-aos="fade-up">
+          <p class="text-lg font-bold tracking-widest text-amber">＜活動拠点＞</p>
+          <h2 class="mt-3 font-display text-3xl leading-snug sm:text-5xl">「Live &amp; Mini Cafe R50」</h2>
+          <p class="mt-6 text-lg leading-loose text-ink/90">R50 は「あーるごーまる」と読みます。<br>マスターの珈琲と、ママさんの手作りケーキも<br class="sm:hidden">お楽しみください。</p>
+        </div>
+
+        <ul class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:gap-6">
+          <li class="overflow-hidden rounded-xl bg-night" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1563311977-d285756282dc?w=800&q=80&fm=webp&fit=crop&h=600" alt="カプチーノの写真（イメージ）" width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+            <p class="px-4 py-3 text-center font-bold">マスターの珈琲</p>
+          </li>
+          <li class="overflow-hidden rounded-xl bg-night" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images.unsplash.com/photo-1602663491496-73f07481dbea?w=800&q=80&fm=webp&fit=crop&h=600" alt="いちごのケーキの写真（イメージ）" width="800" height="600" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+            <p class="px-4 py-3 text-center font-bold">ママさんの手作りケーキ</p>
+          </li>
+        </ul>
+        <p class="mt-3 text-center text-xs text-ink/50">写真はイメージです。Photos by <a class="underline" href="https://unsplash.com/@armin_lotfi?utm_source=claude1page&amp;utm_medium=referral" target="_blank" rel="noopener">Armin Lotfi</a> and <a class="underline" href="https://unsplash.com/@takuya_n?utm_source=claude1page&amp;utm_medium=referral" target="_blank" rel="noopener">Takuya Nagaoka</a> on <a class="underline" href="https://unsplash.com?utm_source=claude1page&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-2">
+          <div class="rounded-xl bg-night p-8" data-aos="fade-right">
+            <dl class="space-y-5">
+              <div><dt class="flex items-center gap-2 text-sm font-bold text-amber"><i data-lucide="map-pin" class="h-4 w-4"></i>住所</dt><dd class="mt-1">〒501-2603<br>岐阜県関市武芸川町八幡341-2</dd></div>
+              <div><dt class="flex items-center gap-2 text-sm font-bold text-amber"><i data-lucide="phone" class="h-4 w-4"></i>電話</dt><dd class="mt-1"><a href="tel:09031538198" class="text-lg font-medium underline decoration-amber underline-offset-4">090-3153-8198</a></dd></div>
+              <div><dt class="flex items-center gap-2 text-sm font-bold text-amber"><i data-lucide="clock" class="h-4 w-4"></i>営業時間</dt><dd class="mt-1">10:00〜18:00（定休日：水・木）</dd></div>
+            </dl>
+            <p class="mt-5 text-xs text-ink/60">※営業時間・定休日は過去のチラシによる情報です。お出かけ前にお電話でご確認ください。</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="https://www.google.com/maps/place/Live+%EF%BC%86+Mini+Cafe+R50/@35.530556,136.8486611,17z/data=!3m1!4b1!4m6!3m5!1s0x600301d93126ae49:0xc22d58f988c35994!8m2!3d35.530556!4d136.851236!16s%2Fg%2F11gv07n4h5" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="navigation" class="h-5 w-5"></i>Google マップで開く</a>
+              <a href="https://machihadaya.site/r50cafe/" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="external-link" class="h-5 w-5"></i>R50 の紹介ページ</a>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-xl" data-aos="fade-left">
+            <iframe title="Live &amp; Mini Cafe R50 の地図" src="https://maps.google.com/maps?q=35.530556,136.851236&amp;z=16&amp;output=embed" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-80 w-full border-0 lg:h-full lg:min-h-80"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-night py-12 text-center">
+    <p class="font-display text-3xl text-white">エディーズ</p>
+    <p class="mt-2 text-sm text-ink/70">心の奥に、そっと灯るハーモニー。</p>
+    <div class="mx-auto mt-10 max-w-md px-4">
+      <img src="assets/images/nonchan-logo.webp" alt="Nonchan（のんちゃん）Music Video Creator のロゴ" width="1536" height="1024" loading="lazy" decoding="async" class="w-full rounded-lg">
+      <p class="mt-4 text-sm leading-relaxed text-ink/70">楽譜・チラシ・WEB・YouTube（MV）の制作は、<br>有賀太陽（クリエイター「のんちゃん」）が担当しています。</p>
+    </div>
+    <p class="mt-8 text-xs text-ink/50">&copy; 2026 エディーズ</p>
+  </footer>
+
+  <!-- チラシ拡大表示 -->
+  <dialog id="lightbox" class="m-auto max-h-[95vh] max-w-[95vw] bg-transparent p-0 text-white" aria-label="チラシの拡大表示">
+    <div class="relative">
+      <img id="lightboxImg" src="" alt="" class="max-h-[85vh] max-w-full rounded-lg object-contain">
+      <p id="lightboxCap" class="mt-3 text-center text-sm"></p>
+      <button id="lightboxClose" type="button" class="absolute -top-3 -right-3 flex h-10 w-10 items-center justify-center rounded-full bg-coral text-white shadow-lg" aria-label="閉じる"><i data-lucide="x"></i></button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@1.32.0/dist/umd/lucide.min.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 700, offset: 60 });
+    lucide.createIcons();
+
+    // ナビ：スクロールで背景を切り替え（requestAnimationFrame でスロットリング）
+    const nav = document.getElementById('siteNav');
+    let ticking = false;
+    function updateNav() { nav.classList.toggle('is-scrolled', window.scrollY > 50); ticking = false; }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateNav); } }, { passive: true });
+    updateNav();
+
+    // モバイルメニュー
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      btn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '"></i>';
+      lucide.createIcons();
+      nav.classList.toggle('is-scrolled', open || window.scrollY > 50);
+    }
+    btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // チラシのライトボックス
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const boxCap = document.getElementById('lightboxCap');
+    document.querySelectorAll('[data-poster]').forEach(b => b.addEventListener('click', () => {
+      boxImg.src = b.dataset.poster;
+      boxImg.alt = b.dataset.caption + ' のチラシ';
+      boxCap.textContent = b.dataset.caption;
+      box.showModal();
+    }));
+    document.getElementById('lightboxClose').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  </script>
+</body>
+</html>
