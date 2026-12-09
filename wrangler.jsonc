@@ -12,9 +12,10 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // ここに一致するパスだけ src/index.ts を通す。それ以外は public/ のファイルをそのまま返す
+    // 限定公開中は true：すべてのパスを src/index.ts に通して、合言葉を確認する
+    // 公開に戻すときは ["/api", "/api/*", "/admin", "/admin/*"] に戻す（元の説明：一致するパスだけ src/index.ts を通す）
     // 末尾の / が無い /api・/admin も含めないと、public/admin.html などが Worker を通らずに表示されてしまう
-    "run_worker_first": ["/api", "/api/*", "/admin", "/admin/*"]
+    "run_worker_first": true
   },
   // 公開後のログとエラーを Cloudflare ダッシュボードで見られるようにする
   "observability": {
