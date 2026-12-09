@@ -44,6 +44,9 @@
     .btn-yt:hover, .btn-yt:focus-visible, .btn-yt:active { background: #ffb703; color: #0a0f2c; box-shadow: 0 14px 30px rgba(255,183,3,.5); }
     .btn-sub { background: #29a8f0; color: #0a0f2c; box-shadow: 0 6px 16px rgba(41,168,240,.35); }
     .btn-sub:hover, .btn-sub:focus-visible, .btn-sub:active { background: #e0f2fe; color: #0a0f2c; box-shadow: 0 14px 30px rgba(41,168,240,.55); }
+    /* R50 チャンネル専用：緑のカプセル型（エディ倉持の音楽チャンネルの赤い角丸ボタンと区別する） */
+    .btn-r50 { border-radius: 9999px; background: #22c55e; color: #052e16; box-shadow: 0 6px 16px rgba(34,197,94,.35); }
+    .btn-r50:hover, .btn-r50:focus-visible, .btn-r50:active { background: #bbf7d0; color: #052e16; box-shadow: 0 14px 30px rgba(34,197,94,.5); }
     .poster-btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #ffb703; outline-offset: 3px; }
     dialog::backdrop { background: rgba(5, 8, 25, .88); }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -267,21 +270,6 @@
       </div>
     </section>
 
-    <!-- YouTube -->
-    <section id="youtube" class="relative overflow-hidden py-20 sm:py-28">
-      <img src="assets/images/edy-art.webp" alt="" aria-hidden="true" width="1448" height="1086" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-30">
-      <div class="absolute inset-0 bg-gradient-to-b from-night via-night/60 to-night"></div>
-      <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <h2 class="font-display text-3xl text-white sm:text-5xl" data-aos="fade-up">演奏は YouTube で</h2>
-        <p class="mt-6 text-lg leading-loose text-ink/90" data-aos="fade-up">ライブ映像やミュージックビデオ（MV）を、<br class="sm:hidden">「エディ倉持の音楽チャンネル」で配信しています。<br>会場に来られない方も、ぜひご覧ください。</p>
-        <div class="mt-10" data-aos="zoom-in">
-          <a href="https://www.youtube.com/@%E3%82%A8%E3%83%87%E3%82%A3%E5%80%89%E6%8C%81/videos" target="_blank" rel="noopener" class="btn btn-yt px-8 py-5 text-lg">
-            <svg class="h-7 w-7" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>エディ倉持の音楽チャンネルへ
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- 会場 -->
     <section id="venue" class="bg-deep py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -314,6 +302,7 @@
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="https://www.google.com/maps/place/Live+%EF%BC%86+Mini+Cafe+R50/@35.530556,136.8486611,17z/data=!3m1!4b1!4m6!3m5!1s0x600301d93126ae49:0xc22d58f988c35994!8m2!3d35.530556!4d136.851236!16s%2Fg%2F11gv07n4h5" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="navigation" class="h-5 w-5"></i>Google マップで開く</a>
               <a href="https://machihadaya.site/r50cafe/" target="_blank" rel="noopener" class="btn btn-sub px-5 py-3"><i data-lucide="external-link" class="h-5 w-5"></i>R50 の紹介ページ</a>
+              <a href="https://www.youtube.com/@r50livecafe81" target="_blank" rel="noopener" class="btn btn-r50 px-5 py-3"><svg class="h-5 w-5" fill="currentColor" aria-hidden="true"><use href="#yt"/></svg>R50 の YouTube チャンネル</a>
             </div>
           </div>
           <div class="overflow-hidden rounded-xl" data-aos="fade-left">
