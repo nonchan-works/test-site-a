@@ -29,11 +29,14 @@ async function isAllowed(request: Request, password: string | undefined): Promis
   return sameBytes(await sha256(given), await sha256(password));
 }
 
+// テストのための一時解除：この時刻を過ぎると、自動で合言葉が必要に戻る
+const OPEN_UNTIL = Date.parse("2026-12-27T16:31:00+09:00");
+
 export default {
   async fetch(request, env): Promise<Response> {
     // 限定公開：合言葉が合わなければ、ページも画像も API も一切返さない
     const password = (env as { SITE_PASSWORD?: string }).SITE_PASSWORD;
-    if (!(await isAllowed(request, password))) {
+    if (Date.now() >= OPEN_UNTIL && !(await isAllowed(request, password))) {
       return new Response(password ? "合言葉が必要です" : "準備中です", {
         status: 401,
         headers: {
