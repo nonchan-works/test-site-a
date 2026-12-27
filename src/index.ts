@@ -14,38 +14,92 @@ function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
-// Basic 認証の合言葉を確認する（ユーザー名は何でもよい）。SITE_PASSWORD が未登録なら誰も通さない
-async function isAllowed(request: Request, password: string | undefined): Promise<boolean> {
-  if (!password) return false;
-  const header = request.headers.get("Authorization") ?? "";
-  if (!header.startsWith("Basic ")) return false;
-  let given = "";
-  try {
-    const decoded = new TextDecoder().decode(Uint8Array.from(atob(header.slice(6)), (c) => c.charCodeAt(0)));
-    given = decoded.slice(decoded.indexOf(":") + 1);
-  } catch {
-    return false;
-  }
+// 合言葉の入力ページで合言葉が合うと、30日間有効の Cookie を渡す。
+// Cookie の中身は「期限.署名」。署名の鍵は合言葉なので、合言葉を変えると全員が入力し直しになる
+const COOKIE = "eddies_auth";
+const MAX_AGE = 60 * 60 * 24 * 30;
+
+async function samePassword(given: string, password: string): Promise<boolean> {
   return sameBytes(await sha256(given), await sha256(password));
 }
 
-// テストのための一時解除：この時刻を過ぎると、自動で合言葉が必要に戻る
-const OPEN_UNTIL = Date.parse("2026-12-27T16:31:00+09:00");
+async function sign(text: string, password: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(text)));
+  return Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// SITE_PASSWORD が未登録なら誰も通さない
+async function isAllowed(request: Request, password: string | undefined): Promise<boolean> {
+  if (!password) return false;
+  const value = (request.headers.get("Cookie") ?? "").match(new RegExp("(?:^|;\\s*)" + COOKIE + "=(\\d+)\\.([0-9a-f]{64})"));
+  if (!value || Number(value[1]) < Date.now()) return false;
+  return samePassword(value[2], await sign(value[1], password));
+}
+
+// 合言葉の入力ページ。LINE などのアプリ内ブラウザでも表示できるよう、普通の HTML にする
+function loginPage(message: string): Response {
+  const html = `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エディーズ｜合言葉の入力</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0a0f2c; color: #fff; font-family: sans-serif; }
+  form { width: min(20rem, 88vw); text-align: center; }
+  input, button { box-sizing: border-box; width: 100%; margin-top: 1rem; padding: .85rem; border: 0; border-radius: .375rem; font-size: 1rem; }
+  button { background: #29a8f0; color: #0a0f2c; font-weight: 700; }
+  p { color: #ffb703; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>エディーズ</h1>
+  <label for="password">合言葉を入力してください</label>
+  <input id="password" name="password" type="password" required autocomplete="current-password" autocapitalize="off">
+  <button type="submit">開く</button>
+  <p role="alert">${message}</p>
+</form>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 401,
+    headers: { "Content-Type": "text/html; charset=UTF-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+  });
+}
+
+async function login(request: Request, password: string): Promise<Response> {
+  let given: unknown = "";
+  try {
+    given = (await request.formData()).get("password");
+  } catch {
+    given = "";
+  }
+  if (typeof given !== "string" || !(await samePassword(given, password))) {
+    return loginPage("合言葉が違います");
+  }
+  const expires = String(Date.now() + MAX_AGE * 1000);
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: "/",
+      "Set-Cookie": `${COOKIE}=${expires}.${await sign(expires, password)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
 
 export default {
   async fetch(request, env): Promise<Response> {
     // 限定公開：合言葉が合わなければ、ページも画像も API も一切返さない
     const password = (env as { SITE_PASSWORD?: string }).SITE_PASSWORD;
-    if (Date.now() >= OPEN_UNTIL && !(await isAllowed(request, password))) {
-      return new Response(password ? "合言葉が必要です" : "準備中です", {
-        status: 401,
-        headers: {
-          "WWW-Authenticate": 'Basic realm="Eddies (limited preview)", charset="UTF-8"',
-          "Content-Type": "text/plain; charset=UTF-8",
-          "Cache-Control": "no-store",
-          "X-Robots-Tag": "noindex, nofollow",
-        },
-      });
+    if (password && request.method === "POST" && new URL(request.url).pathname === "/login") {
+      return login(request, password);
+    }
+    if (!(await isAllowed(request, password))) {
+      return loginPage(password ? "" : "準備中です");
     }
 
     const url = new URL(request.url);
