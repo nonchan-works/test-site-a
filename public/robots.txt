@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://test-site-a.nonchan-works.workers.dev/sitemap.xml
